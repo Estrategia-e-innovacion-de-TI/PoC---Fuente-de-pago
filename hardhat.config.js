@@ -1,4 +1,5 @@
 require("@nomicfoundation/hardhat-toolbox");
+try { require("dotenv").config(); } catch {}
 
 /** @type import('hardhat/config').HardhatUserConfig */
 module.exports = {
@@ -13,5 +14,13 @@ module.exports = {
   },
   networks: {
     hardhat: {},
+    ...(process.env.SEPOLIA_RPC_URL && process.env.DEPLOYER_PRIVATE_KEY
+      ? {
+          sepolia: {
+            url: process.env.SEPOLIA_RPC_URL,
+            accounts: [process.env.DEPLOYER_PRIVATE_KEY],
+          },
+        }
+      : {}),
   },
 };
